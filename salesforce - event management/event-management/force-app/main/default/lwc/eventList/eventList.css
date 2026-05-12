@@ -1,0 +1,278 @@
+.events-section {
+    background: #f8faff;
+    border-top: 2px solid #e8f0fe;
+}
+
+.section-header h3 {
+    color: #667eea;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.section-header h3::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin-right: 12px;
+    border-radius: 2px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #e8f0fe;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+    border-color: #667eea;
+}
+
+.event-card:focus-within {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.event-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #f0f4f8;
+}
+
+.event-icon {
+    --slds-c-icon-color-foreground-default: #667eea;
+    margin-right: 0.75rem;
+}
+
+.event-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.event-content {
+    flex-grow: 1;
+    margin-bottom: 1rem;
+}
+
+.event-date {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-radius: 8px;
+}
+
+.date-icon {
+    --slds-c-icon-color-foreground-default: #667eea;
+    margin-right: 0.5rem;
+}
+
+.date-text {
+    font-weight: 500;
+    color: #4a5568;
+    font-size: 0.9rem;
+}
+
+.event-description {
+    color: #718096;
+    line-height: 1.6;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.attendees-section {
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 0.75rem;
+    border-left: 3px solid #667eea;
+    margin-top: 1rem;
+}
+
+.attendees-section h5 {
+    color: #2d3748 !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+    display: flex;
+    align-items: center;
+}
+
+.attendees-section h5::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'%3E%3Cpath d='M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z'/%3E%3C/svg%3E") no-repeat center;
+    background-size: contain;
+    margin-right: 0.5rem;
+}
+
+.attendee-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.5rem;
+    color: #4a5568 !important;
+    font-size: 0.875rem !important;
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.attendee-item:hover {
+    background-color: rgba(102, 126, 234, 0.05);
+}
+
+.attendee-item:last-child {
+    border-bottom: none;
+}
+
+.attendee-info {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.attendee-info lightning-icon {
+    --slds-c-icon-color-foreground-default: #667eea;
+    margin-right: 0.5rem;
+}
+
+.attendee-name {
+    color: #2d3748 !important;
+    font-weight: 500;
+}
+
+.attendee-email,
+.attendee-phone {
+    color: #718096 !important;
+    font-weight: 400 !important;
+    font-size: 0.8rem !important;
+}
+
+.attendee-actions {
+    display: flex;
+    gap: 0.25rem;
+    margin-left: 0.5rem;
+}
+
+.attendee-edit-btn {
+    --sds-c-button-color-border: #667eea;
+    --sds-c-button-color-background: rgba(102, 126, 234, 0.1);
+}
+
+.attendee-edit-btn:hover {
+    --sds-c-button-color-background: #667eea;
+    --sds-c-button-color-border: #667eea;
+    transform: scale(1.1);
+}
+
+.attendee-delete-btn {
+    --sds-c-button-color-border: #e53e3e;
+    --sds-c-button-color-background: rgba(229, 62, 62, 0.1);
+}
+
+.attendee-delete-btn:hover {
+    --sds-c-button-color-background: #e53e3e;
+    --sds-c-button-color-border: #e53e3e;
+    transform: scale(1.1);
+}
+
+.event-actions {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f4f8;
+}
+
+.action-button {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.edit-button:hover {
+    background-color: #667eea;
+    color: white;
+    transform: scale(1.05);
+}
+
+.delete-button:hover {
+    background-color: #e53e3e;
+    color: white;
+    transform: scale(1.05);
+}
+
+.empty-state {
+    background: linear-gradient(145deg, #f8faff 0%, #e8f0fe 100%);
+    border-radius: 16px;
+    margin: 1rem;
+}
+
+.empty-icon {
+    --slds-c-icon-color-foreground-default: #a0aec0;
+    opacity: 0.7;
+}
+
+.empty-state h3 {
+    color: #4a5568;
+    font-weight: 600;
+}
+
+.empty-state p {
+    font-size: 1rem;
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .event-card {
+        padding: 1rem;
+    }
+
+    .events-grid {
+        padding: 1rem;
+    }
+    
+    .attendees-section {
+        padding: 0.5rem;
+    }
+    
+    .attendee-item {
+        font-size: 0.8rem !important;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .attendee-info {
+        width: 100%;
+    }
+    
+    .attendee-actions {
+        align-self: flex-end;
+        margin-left: 0;
+    }
+}

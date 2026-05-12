@@ -1,0 +1,36 @@
+.slds-modal__container {
+    max-width: 500px;
+}
+
+.slds-modal__header {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.slds-modal__content {
+    min-height: 200px;
+    background: linear-gradient(145deg, #f8faff 0%, #e8f0fe 100%);
+     color: #333333;
+}
+
+.slds-modal__title{
+    color: #080707 !important;
+}
+
+.slds-modal__footer {
+    border-top: 1px solid #e5e5e5;
+    text-align: right;
+}
+
+.slds-modal__footer lightning-button {
+    margin-left: 0.5rem;
+}
+
+.slds-modal__content lightning-input{
+    --slds-c-input-text-color: #333333;
+    --slds-c-input-color-background: white;
+    --slds-c-input-color-border: #d0d7de;
+    --slds-c-input-radius-border: 8px;
+    --slds-c-input-shadow-focus: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    --slds-c-input-color-border-focus: #667eea;
+    --slds-c-form-label-text-color: #333333;
+}

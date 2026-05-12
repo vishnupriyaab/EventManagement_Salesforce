@@ -1,0 +1,124 @@
+<template>
+    <template if:true={events.length}>
+        <div class="events-section">
+            <div class="section-header slds-p-horizontal_large slds-p-bottom_medium">
+                <h3 class="slds-text-heading_small slds-text-color_weak">Your Events ({events.length})</h3>
+            </div>
+            <div class="events-grid slds-grid slds-wrap slds-gutters slds-p-horizontal_large slds-p-bottom_large">
+                <template for:each={events} for:item="evt">
+                    <div key={evt.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                        <div class="event-card">
+                            <div class="event-header">
+                                <lightning-icon icon-name="standard:event" size="small" class="event-icon"></lightning-icon>
+                                <h4 class="event-title">{evt.Name}</h4>
+                            </div>
+                            <div class="event-content">
+                                <div class="event-date">
+                                    <lightning-icon icon-name="utility:clock" size="x-small" class="date-icon"></lightning-icon>
+                                    <span class="date-text">{evt.formattedDate__c}</span>
+                                </div>
+                                
+                                <template if:true={evt.Description__c}>
+                                    <p class="event-description">{evt.Description__c}</p>
+                                </template>
+
+                                <template if:true={evt.Attendee__r}>
+                                    <div class="attendees-section slds-m-top_small">
+                                        <h5 class="slds-text-heading_x-small slds-m-bottom_x-small">Attendees:</h5>
+                                        <template for:each={evt.Attendee__r} for:item="att">
+                                            <div key={att.Id} class="attendee-item slds-text-body_small slds-m-bottom_xx-small">
+                                                <div class="attendee-info">
+                                                    <lightning-icon icon-name="standard:user" size="xx-small"></lightning-icon>
+                                                    <span class="slds-m-left_xx-small attendee-name">{att.Name}</span>
+                                                    <template if:true={att.Email__c}>
+                                                        <span class="slds-text-color_weak attendee-email"> - {att.Email__c}</span>
+                                                    </template>
+                                                    <template if:true={att.Phone__c}>
+                                                        <span class="slds-text-color_weak attendee-phone"> - {att.Phone__c}</span>
+                                                    </template>
+                                                </div>
+                                                <div class="attendee-actions">
+                                                    <lightning-button-icon
+                                                        icon-name="utility:edit"
+                                                        variant="border-filled"
+                                                        alternative-text="Edit Attendee"
+                                                        title="Edit Attendee"
+                                                        size="x-small"
+                                                        onclick={handleEditAttendee}
+                                                        data-attendee-id={att.Id}
+                                                        data-event-id={evt.Id}
+                                                        class="attendee-edit-btn">
+                                                    </lightning-button-icon>
+                                                    <lightning-button-icon
+                                                        icon-name="utility:delete"
+                                                        variant="border-filled"
+                                                        alternative-text="Delete Attendee"
+                                                        title="Delete Attendee"
+                                                        size="x-small"
+                                                        onclick={handleDeleteAttendee}
+                                                        data-attendee-id={att.Id}
+                                                        data-event-id={evt.Id}
+                                                        class="attendee-delete-btn">
+                                                    </lightning-button-icon>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                         
+                            <div class="event-actions slds-grid slds-align_absolute-center slds-m-top_small">
+                                <div class="slds-button-group">
+                                    <lightning-button 
+                                        variant="neutral" 
+                                        label="Edit" 
+                                        onclick={handleEdit} 
+                                        data-id={evt.Id}
+                                        icon-name="utility:edit"
+                                        class="action-button edit-button">
+                                    </lightning-button>
+                                    <lightning-button 
+                                        variant="destructive-text" 
+                                        label="Delete" 
+                                        onclick={handleDelete} 
+                                        data-id={evt.Id}
+                                        icon-name="utility:delete"
+                                        class="action-button delete-button">
+                                    </lightning-button>
+                                </div>
+                                <div class="slds-m-left_small">
+                                    <lightning-button 
+                                        variant="brand" 
+                                        label="Add Attendee" 
+                                        onclick={handleAddAttendee} 
+                                        data-id={evt.Id}
+                                        icon-name="utility:adduser"
+                                        class="action-button add-attendee-button">
+                                    </lightning-button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+    <template if:false={events.length}>
+        <div class="empty-state slds-text-align_center slds-p-around_xx-large">
+            <lightning-icon icon-name="custom:custom63" size="large" class="empty-icon"></lightning-icon>
+            <h3 class="slds-text-heading_small slds-m-top_medium">No Events Yet</h3>
+            <p class="slds-text-color_weak slds-m-top_small">Create your first event to get started!</p>
+        </div>
+    </template>
+
+    <c-add-attendee-modal 
+        is-open={isAttendeeModalOpen}
+        event-id={selectedEventId}
+        is-edit={isEditingAttendee}
+        attendee={editAttendeeData}
+        onclose={handleModalClose}
+        onadded={handleAttendeeAdded}
+        onupdated={handleAttendeeUpdated}>
+    </c-add-attendee-modal>
+</template>

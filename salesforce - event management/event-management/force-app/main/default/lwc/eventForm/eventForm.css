@@ -1,0 +1,71 @@
+.event-manager-card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.header-icon {
+    --slds-c-icon-color-foreground-default: white;
+}
+
+.card-header h2 {
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.form-container {
+    background: linear-gradient(145deg, #f8faff 0%, #e8f0fe 100%);
+    border-radius: 0 0 16px 16px;
+    margin: -1px;
+    color: #333333;
+}
+
+.form-container lightning-input, 
+.form-container lightning-textarea {
+    --slds-c-input-text-color: #333333;
+    --slds-c-input-color-background: white;
+    --slds-c-input-color-border: #d0d7de;
+    --slds-c-input-radius-border: 8px;
+    --slds-c-input-shadow-focus: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    --slds-c-input-color-border-focus: #667eea;
+    --slds-c-form-label-text-color: #333333;
+}
+
+.save-button {
+    border: none;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.save-button:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .card-header {
+        padding: 1rem;
+    }
+    
+    .form-container {
+        padding: 1rem;
+    }
+}
+
+.event-card {
+    animation: slideInUp 0.3s ease-out;
+}
+
